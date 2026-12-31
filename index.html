@@ -23,6 +23,7 @@ section{padding:55px 8%;text-align:center}
 h2{font-size:30px}
 .demo{background:#eaf0f8}
 .demo-box{background:#101a30;color:white;border-radius:14px;padding:30px;max-width:500px;margin:25px auto}
+input{padding:14px;width:80%;border-radius:8px;border:0;font-size:16px}
 footer{background:#101a30;color:white;padding:30px;text-align:center}
 @media(max-width:600px){.hero h1{font-size:32px}nav{line-height:2.5}}
 </style>
@@ -37,12 +38,12 @@ footer{background:#101a30;color:white;padding:30px;text-align:center}
 <a href="#features">Features</a>
 <a href="#contact">Contact</a>
 </nav>
-<a class="btn" href="#demo">Member Login</a>
+<a class="btn" href="#demo">Member Login Demo</a>
 </header>
 
 <div class="hero" id="home">
 <h1>Welcome to CaptchaTypingWork</h1>
-<p>Explore our CAPTCHA typing platform, learn how the tasks work and try our interactive demonstration.</p>
+<p>Discover how CAPTCHA typing works through our interactive practice platform. Learn the process, test your accuracy and explore the demonstration.</p>
 <a class="btn" href="#guide">How It Works</a>
 <a class="btn" href="#demo">Try Demo</a>
 </div>
@@ -51,47 +52,92 @@ footer{background:#101a30;color:white;padding:30px;text-align:center}
 <h2>How It Works</h2>
 <p>Explore the platform in three simple steps.</p>
 <div class="cards">
-<div class="card"><h3>01. Explore</h3><p>Learn about CAPTCHA typing and see the demonstration.</p></div>
-<div class="card"><h3>02. Practise</h3><p>Try sample CAPTCHA tasks and understand the process.</p></div>
-<div class="card"><h3>03. Track</h3><p>Explore a demonstration dashboard and task progress.</p></div>
+<div class="card"><h3>01. Explore</h3><p>Learn about CAPTCHA typing and the platform.</p></div>
+<div class="card"><h3>02. Practise</h3><p>Try sample CAPTCHA tasks and improve your accuracy.</p></div>
+<div class="card"><h3>03. Track</h3><p>View your practice progress and results.</p></div>
 </div>
 </section>
 
 <section class="demo" id="demo">
-<h2>Live CAPTCHA Demo</h2>
-<p>Try this sample task. This is a demonstration, not a paid task.</p>
+<h2>Interactive CAPTCHA Demo</h2>
+<p>Enter the displayed code correctly to receive another practice challenge.</p>
 <div class="demo-box">
-<h3>Sample Verification</h3>
-<h1 style="letter-spacing:10px;color:#ff8058">B 7 K 2 M</h1>
-<input id="answer" placeholder="Enter sample code" style="padding:14px;width:80%;border-radius:8px;border:0">
+<h3>CAPTCHA Practice Station</h3>
+<h1 id="captchaText" style="letter-spacing:10px;color:#ff8058">B 7 K 2 M</h1>
+<input id="answer" placeholder="Enter CAPTCHA here" autocomplete="off">
 <br><br>
-<button class="btn" onclick="checkCode()">Check Answer</button>
-<p id="result"></p>
+<button class="btn" onclick="checkCode()">Submit</button>
+<p id="result" aria-live="polite"></p>
+<p>Practice task: <span id="taskNumber">1</span></p>
 </div>
 </section>
 
 <section id="features">
 <h2>Platform Features</h2>
 <div class="cards">
-<div class="card"><h3>Member Area</h3><p>Explore the member interface.</p></div>
-<div class="card"><h3>Task Dashboard</h3><p>View sample task progress.</p></div>
-<div class="card"><h3>Admin Review</h3><p>Learn about the registration approval process.</p></div>
+<div class="card"><h3>Practice Tasks</h3><p>Try different sample CAPTCHA challenges.</p></div>
+<div class="card"><h3>Accuracy Tracking</h3><p>See your correct and incorrect answers.</p></div>
+<div class="card"><h3>Practice Dashboard</h3><p>Explore your demonstration progress.</p></div>
 </div>
 </section>
 
 <section id="contact">
 <h2>Contact & Support</h2>
-<p>For questions about this demonstration platform, contact the website administrator.</p>
+<p>For questions about this demonstration, contact the website administrator.</p>
 </section>
 
-<footer>© 2026 CaptchaTypingWork. Demonstration platform.</footer>
+<footer>© 2026 CaptchaTypingWork | Practice Demonstration</footer>
 
 <script>
-function checkCode(){
-const value=document.getElementById('answer').value.trim().toUpperCase().replace(/\s/g,'');
-document.getElementById('result').textContent=
-value==='B7K2M'?'Correct! Demo completed.':'Please try again.';
+const captchaCodes=[
+"B7K2M","P9X4R","T6N8W","C3L5Q",
+"H8D2F","M4Z7K","R5Y9B","V2J6P",
+"K8W3N","D4F6T","J7P2L","W9C5R"
+];
+
+let currentCaptcha="";
+let taskNumber=0;
+let correctAnswers=0;
+let incorrectAnswers=0;
+
+function showCaptcha(){
+let nextIndex;
+do{
+nextIndex=Math.floor(Math.random()*captchaCodes.length);
+}while(captchaCodes[nextIndex]===currentCaptcha && captchaCodes.length>1);
+
+currentCaptcha=captchaCodes[nextIndex];
+taskNumber++;
+
+document.getElementById("captchaText").textContent=
+currentCaptcha.split("").join(" ");
+
+document.getElementById("answer").value="";
+document.getElementById("taskNumber").textContent=taskNumber;
 }
+
+function checkCode(){
+const answer=document.getElementById("answer")
+.value.trim().toUpperCase().replace(/\s/g,"");
+
+const result=document.getElementById("result");
+
+if(!answer){
+result.textContent="Please enter the CAPTCHA first.";
+return;
+}
+
+if(answer===currentCaptcha){
+correctAnswers++;
+result.textContent="Correct! Loading your next practice CAPTCHA...";
+setTimeout(showCaptcha,700);
+}else{
+incorrectAnswers++;
+result.textContent="Incorrect. Try again!";
+}
+}
+
+showCaptcha();
 </script>
 </body>
 </html>
