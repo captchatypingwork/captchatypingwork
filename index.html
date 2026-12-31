@@ -97,8 +97,6 @@ const captchaCodes=[
 
 let currentCaptcha="";
 let taskNumber=0;
-let correctAnswers=0;
-let incorrectAnswers=0;
 
 function showCaptcha(){
 let nextIndex;
@@ -128,11 +126,9 @@ return;
 }
 
 if(answer===currentCaptcha){
-correctAnswers++;
 result.textContent="Correct! Loading your next practice CAPTCHA...";
 setTimeout(showCaptcha,700);
 }else{
-incorrectAnswers++;
 result.textContent="Incorrect. Try again!";
 }
 }
